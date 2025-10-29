@@ -1,0 +1,82 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for Responsive logo module.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_form_system_theme_settings_alter().
+ *
+ * (Glue) Adds the text field that stores the responsive image style machine name.
+ */
+function responsive_branding_logo_form_system_theme_settings_alter(array &$form, FormStateInterface $form_state) {
+  $module_handler = \Drupal::moduleHandler();
+
+  // Build options from existing Responsive Image styles.
+  $options = [];
+  /** @var \Drupal\responsive_image\Entity\ResponsiveImageStyle[] $styles */
+  $styles = \Drupal::entityTypeManager()
+    ->getStorage('responsive_image_style')
+    ->loadMultiple();
+
+  foreach ($styles as $id => $style) {
+    $options[$id] = $style->label() . " ($id)";
+  }
+
+  $form['responsive_branding_logo'] = [
+    '#type' => 'details',
+    '#title' => t('Responsive logo'),
+    '#open' => TRUE,
+    '#weight' => 50,
+  ];
+
+  $themeBeingEditedName = $form_state->getBuildInfo()['args'][0];
+  $default = theme_get_setting('logo_responsive_image_style', $themeBeingEditedName);
+  // If the currently saved value no longer exists, default to none.
+  if (!isset($options[$default])) {
+    $default = NULL;
+  }
+
+  $form['responsive_branding_logo']['logo_responsive_image_style'] = [
+    '#type' => 'select',
+    '#title' => t('Logo responsive image style'),
+    '#description' => t('Choose a Responsive Image style to render the site logo responsively.'),
+    '#options' => $options,
+    '#empty_option' => t('- None -'),
+    '#default_value' => $default,
+  ];
+}
+
+/**
+ * Implements hook_preprocess_block().
+ *
+ * (Glue) Calls the service to attach $variables['responsive_logo'] to the
+ * system_branding_block when available.
+ */
+function responsive_branding_logo_preprocess_block(array &$variables) {
+  if (($variables['plugin_id'] ?? NULL) !== 'system_branding_block') {
+    return;
+  }
+
+  /** @var \Drupal\responsive_branding_logo\ResponsiveLogoManager $manager */
+  $manager = \Drupal::service('responsive_branding_logo.manager');
+
+  if ($logo = $manager->buildResponsiveLogoRenderArray()) {
+    $variables['responsive_logo'] = $logo;
+  }
+}
+
+/**
+ * Implements hook_config_schema_info_alter().
+ */
+function responsive_branding_logo_config_schema_info_alter(&$definitions) {
+  if (isset($definitions['system.theme.global'])) {
+    $definitions['system.theme.global']['mapping']['logo_responsive_image_style'] = [
+      'type' => 'string',
+      'label' => 'Logo responsive image style',
+    ];
+  }
+}

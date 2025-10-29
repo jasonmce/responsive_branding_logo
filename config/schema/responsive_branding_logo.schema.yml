@@ -1,0 +1,7 @@
+system.theme.global:
+  type: config_object
+  mapping:
+    logo_responsive_image_style:
+      type: string
+      label: 'Logo responsive image style'
+      

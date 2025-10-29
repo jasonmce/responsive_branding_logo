@@ -1,0 +1,14 @@
+responsive_branding_logo_test_theme.mobile:
+  label: mobile
+  mediaQuery: '(min-width: 0px)'
+  weight: 0
+  multipliers:
+    - 1x
+
+responsive_branding_logo_test_theme.tablet:
+  label: tablet
+  mediaQuery: '(min-width: 640px)'
+  weight: 1
+  multipliers:
+    - 1x
+    - 2x

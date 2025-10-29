@@ -1,0 +1,7 @@
+before
+{% if responsive_logo is defined %}
+    {{ responsive_logo }}
+{% elseif site_logo %}
+    <img src="{{ site_logo }}" alt="{{ site_name|default('Home') }}">
+{% endif %}   
+after

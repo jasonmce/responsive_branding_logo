@@ -1,0 +1,22 @@
+{
+    "name": "jasonmce/responsive_branding_logo",
+    "description": "Provides a responsive logo theme variable",
+    "type": "drupal-module",
+    "license": "GPL-2.0-or-later",
+    "autoload": {
+        "psr-4": {
+            "Jasonmce\\ResponsiveBrandingLogo\\": "src/"
+        }
+    },
+    "require-dev": {
+        "drupal/core-dev": "*",
+        "phpunit/phpunit": "*"
+    },
+    "authors": [
+        {
+            "name": "Jason McEachen",
+            "email": "responsive_branding_logo@brightshinyobject.com"
+        }
+    ],
+    "require": {}
+}

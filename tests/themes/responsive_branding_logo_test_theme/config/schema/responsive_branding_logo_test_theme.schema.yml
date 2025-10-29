@@ -1,0 +1,17 @@
+responsive_branding_logo_test_theme.settings:
+  type: theme_settings
+  label: 'Responsive Branding Logo Test Theme settings'
+  mapping:
+    logo:
+      type: mapping
+      label: 'Logo'
+      mapping:
+        use_default:
+          type: boolean
+          label: 'Use the default logo'
+        path:
+          type: string
+          label: 'Path to custom logo'
+    logo_responsive_image_style:
+      type: string
+      label: 'Logo responsive image style'

@@ -1,0 +1,8 @@
+name: 'Responsive Branding Logo Test Theme'
+type: theme
+base theme: stark
+package: Testing
+core_version_requirement: ^10
+libraries: []
+regions:
+  content: Content

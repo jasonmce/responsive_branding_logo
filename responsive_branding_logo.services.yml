@@ -1,0 +1,8 @@
+services:
+  responsive_branding_logo.manager:
+    class: Drupal\responsive_branding_logo\ResponsiveLogoManager
+    arguments:
+      - '@module_handler'
+      - '@config.factory'
+      - '@stream_wrapper_manager'
+    
