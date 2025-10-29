@@ -15,7 +15,7 @@ use Drupal\Core\File\FileExists;
  *
  * @group responsive_branding_logo
  */
-class ResponsiveBrandingLogoKernelTest extends KernelTestBase {
+class RenderTest extends KernelTestBase {
 
   /**
    * {@inheritdoc}
